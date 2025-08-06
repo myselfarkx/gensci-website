@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>REGISTRATION & LOGIN</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- tsParticles CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
+</head>
+<body>
+  <div id="tsparticles"></div>
+
+  <!-- ✨ Site Title -->
+  <h1 class="site-title">GenSci</h1>
+
+  <div class="container">
+    <form id="register-form">  
+      <h2>Register</h2>
+      <input type="text" id="reg-fullname" placeholder="Full Name" required />
+      <input type="text" id="reg-username" placeholder="Username" required />
+      <input type="email" id="reg-email" placeholder="Email Address" required />
+      <input type="password" id="reg-password" placeholder="Password" required />
+      <input type="password" id="reg-confirm" placeholder="Confirm Password" required />
+      <button type="submit">Sign Up</button>
+      <p class="toggle">Already have an account? <span id="show-login">Login here</span></p>
+    </form>
+
+    <form id="login-form" class="hidden">
+      <h2>Login</h2>
+      <input type="text" id="login-username" placeholder="Username" required />
+      <input type="email" id="login-email" placeholder="Email Address" required />
+      <input type="password" id="login-password" placeholder="Password" required />
+      <button type="submit">Login</button>
+      <p class="toggle">Don't have an account? <span id="show-register">Register here</span></p>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GenSci Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
+</head>
+<body>
+  <div id="tsparticles"></div>
+
+  <nav class="navbar">
+    <div class="logo">GenSci</div>
+    <ul class="nav-links">
+      <li>
+        <img id="navProfilePic" class="nav-profile-pic" src="placeholder.png" alt="Profile Picture">
+        <a href="myprofile.html">My Profile</a>
+      </li>
+      <li><a href="#">New Project</a></li>
+      <li><a href="#">Project List</a></li>
+      <li><a href="#">Community</a></li>
+      <li><a href="#" id="logout-btn">Logout</a></li>
+    </ul>
+  </nav>
+  <!-- Chatbot Button -->
+<div id="chatbot-button">💬</div>
+
+<!-- Chatbot Window -->
+<div id="chatbot-window">./
+  <div id="chatbot-header">
+    <span>GenSci Chatbot</span>
+    <button id="close-chat">✖</button>
+  </div>
+  <div id="chatbot-messages"></div>
+  <div id="chatbot-input">
+
+    <button id="send-btn">Send</button>
+  </div>
+</div>    <input type="text" id="chat-input" placeholder="Ask me anything..." />
+
+
+  <!-- Animated Welcome Section -->
+  <div class="animated-welcome">
+    <span id="welcome-line"></span><br>
+    <span id="username-line"></span>
+  </div>
+
+  <script src="particles.js"></script>
+  <script>
+    // Logout functionality
+    document.getElementById("logout-btn").addEventListener("click", (e) => {
+      e.preventDefault();
+      localStorage.removeItem("currentUser");
+      window.location.href = "index.html";
+    });
+
+    // Get current user
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+    const userName = user && user.fullname ? user.fullname : "Guest";
+
+    // Load profile picture into navbar
+    const navPic = document.getElementById("navProfilePic");
+    if (user && user.profilePic) {
+      navPic.src = user.profilePic;
+    } else {
+      navPic.src = "placeholder.png"; // fallback
+    }
+
+    // Typing animation function
+    function typeWriter(element, text, delay = 100, startDelay = 0) {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          let i = 0;
+          const interval = setInterval(() => {
+            element.textContent += text.charAt(i);
+            i++;
+            if (i >= text.length) {
+              clearInterval(interval);
+              resolve();
+            }
+          }, delay);
+        }, startDelay);
+      });
+    }
+
+    // Start animation
+    async function startAnimation() {
+      const welcomeEl = document.getElementById("welcome-line");
+      const nameEl = document.getElementById("username-line");
+
+      welcomeEl.classList.add("typing");
+      await typeWriter(welcomeEl, "WELCOME", 150);
+
+      welcomeEl.classList.remove("typing");
+      nameEl.classList.add("typing");
+      await typeWriter(nameEl, "   " + userName, 150); // spaces before name
+      nameEl.classList.remove("typing");
+    }
+
+    startAnimation();
+  </script>
+</body>
+</html>
